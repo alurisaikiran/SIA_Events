@@ -45,35 +45,84 @@
 
 
 /* ════════════════════════════════════════════════════════════
-   HERO VIDEO — SCROLL PARALLAX DRIFT
-   The video stays ONLY in the hero section.
-   As you scroll DOWN, the video drifts downward (parallax).
-   This gives the "motion when scrolling" effect in the header.
+   HERO VIDEO SLIDESHOW — per-clip durations, smooth crossfade
+   Playlist:
+     pd_hero       10 s  ← PD concert plays first (landscape-cropped)
+     wedding_hero   8 s
+     newyear_hero   8 s
+     bts_hero       8 s
+   Two slots (A/B) alternate; back slot always preloads next clip.
 ════════════════════════════════════════════════════════════ */
 (function () {
-  const video = document.getElementById('heroVid');
-  const hero  = document.querySelector('.hero');
-  if (!video || !hero) return;
+  var PLAYLIST = [
+    { src: 'assets/videos/pd_hero.mp4',       dur: 10000 },
+    { src: 'assets/videos/wedding_hero.mp4',  dur: 8000  },
+    { src: 'assets/videos/newyear_hero.mp4',  dur: 8000  },
+    { src: 'assets/videos/bts_hero.mp4',      dur: 8000  },
+  ];
+
+  var vidA = document.getElementById('heroVidA');
+  var vidB = document.getElementById('heroVidB');
+  if (!vidA || !vidB) return;
+
+  var slots   = [vidA, vidB];
+  var front   = 0;   // which slot[] is currently visible
+  var listIdx = 0;   // which PLAYLIST entry is playing
+
+  // Preload second clip into back slot right away
+  slots[1].src = PLAYLIST[1].src;
+  slots[1].load();
+
+  function crossfade() {
+    var back = 1 - front;
+    listIdx  = (listIdx + 1) % PLAYLIST.length;
+
+    slots[back].play().catch(function () {});
+    slots[back].classList.add('active');
+    slots[front].classList.remove('active');
+
+    front = back;
+
+    // Preload the clip that comes after the one we just switched to
+    var preloadIdx = (listIdx + 1) % PLAYLIST.length;
+    slots[1 - front].src = PLAYLIST[preloadIdx].src;
+    slots[1 - front].load();
+
+    // Schedule next crossfade at current clip's own duration
+    setTimeout(crossfade, PLAYLIST[listIdx].dur);
+  }
+
+  // First crossfade fires after the opening clip finishes
+  setTimeout(crossfade, PLAYLIST[0].dur);
+})();
+
+
+/* ════════════════════════════════════════════════════════════
+   HERO VIDEO — SCROLL PARALLAX DRIFT
+   Both video elements drift together as the user scrolls.
+   scale(1.05) gives ~2.5% buffer on each edge — cap drift to
+   25px so we never expose a gap at any screen size.
+════════════════════════════════════════════════════════════ */
+(function () {
+  const vids = document.querySelectorAll('.hero-vid');
+  const hero = document.querySelector('.hero');
+  if (!vids.length || !hero) return;
 
   function onScroll() {
     const scrollY = window.scrollY;
     const heroH   = hero.offsetHeight;
-
-    // Stop once the hero is fully off screen
     if (scrollY > heroH) return;
 
-    // Drift the video downward as user scrolls.
-    // scale(1.12) in CSS gives ~6% buffer on every edge (~54px for 900px hero).
-    // Cap drift at 50px so we never expose a gap — keep scale + drift in sync.
-    const drift = Math.min(scrollY * 0.18, 50);
-    video.style.transform = `scale(1.12) translateY(${drift}px)`;
+    const drift = Math.min(scrollY * 0.10, 25);
+    vids.forEach(function (v) {
+      v.style.transform = 'scale(1.05) translateY(' + drift + 'px)';
+    });
 
-    // Gently fade + lift the hero text as user scrolls away
     const progress = scrollY / heroH;
     const body = hero.querySelector('.hero-body');
     if (body) {
       body.style.opacity   = Math.max(0, 1 - progress * 2.4).toString();
-      body.style.transform = `translateY(${scrollY * 0.12}px)`;
+      body.style.transform = 'translateY(' + (scrollY * 0.12) + 'px)';
     }
   }
 
@@ -264,6 +313,45 @@
       const y    = target.getBoundingClientRect().top + window.scrollY - navH;
       window.scrollTo({ top: y, behavior: 'smooth' });
     });
+  });
+})();
+
+
+/* ════════════════════════════════════════════════════════════
+   NAV SCROLL-SPY — highlight active section in nav
+════════════════════════════════════════════════════════════ */
+(function () {
+  const links    = document.querySelectorAll('.nav-center a[href^="#"]');
+  const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!sections.length) return;
+
+  function updateActive() {
+    const y = window.scrollY + 120;
+    let current = sections[0];
+    sections.forEach(s => { if (s.offsetTop <= y) current = s; });
+    links.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+    });
+  }
+
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+})();
+
+
+/* ════════════════════════════════════════════════════════════
+   BACK TO TOP
+════════════════════════════════════════════════════════════ */
+(function () {
+  const btn = document.getElementById('backTop');
+  if (!btn) return;
+
+  window.addEventListener('scroll', function () {
+    btn.classList.toggle('visible', window.scrollY > 500);
+  }, { passive: true });
+
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
 

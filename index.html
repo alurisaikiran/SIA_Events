@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIA Events — Every Moment, Perfected</title>
+    <title>SIA Events LLC — Event Planning, Concerts &amp; Cultural Productions | Atlanta, GA</title>
+    <meta name="description" content="SIA Events LLC is a full-service event planning, management, production, and experiential marketing company based in Atlanta, Georgia. Specializing in weddings, concerts, corporate events, cultural productions, bridal expos, and event marketing.">
+    <meta name="keywords" content="Event Planner Atlanta GA, Wedding Planner Atlanta, Indian Wedding Planner Atlanta, Event Management Company Atlanta, Concert Production Atlanta, Corporate Event Planner Atlanta, Cultural Event Management, Bridal Expo Atlanta, Event Marketing Promotions Atlanta">
+    <meta property="og:title" content="SIA Events LLC — Effortless Elegance, Exquisitely Planned">
+    <meta property="og:description" content="Creating Experiences. Celebrating Moments. Bringing Visions to Life. Atlanta, Georgia.">
+    <link rel="icon" type="image/png" href="assets/images/sia_logo.png">
+    <link rel="apple-touch-icon" href="assets/images/sia_logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
@@ -14,9 +20,7 @@
     <!-- ══ NAV ══════════════════════════════════════════════ -->
     <header class="site-nav" id="siteNav">
         <a href="#home" class="nav-brand">
-            <span class="brand-sia">SIA</span>
-            <span class="brand-dot"></span>
-            <span class="brand-events">EVENTS</span>
+            <img src="assets/images/sia_logo.png" alt="SIA Events" class="nav-logo">
         </a>
         <nav class="nav-center" id="navCenter">
             <a href="#about">About</a>
@@ -24,6 +28,7 @@
             <a href="#indian-events">Indian Events</a>
             <a href="#weddings">Weddings</a>
             <a href="#gallery">Gallery</a>
+            <a href="blog.html">Blog</a>
             <a href="#contact">Contact</a>
         </nav>
         <div class="nav-end">
@@ -39,53 +44,73 @@
 
     <!-- ══ HERO — VIDEO IN HEADER ONLY ══════════════════════ -->
     <section class="hero" id="home">
-        <!-- Video plays ONLY in this header section -->
+        <!-- Video plays ONLY in this header section — two elements crossfade between clips -->
         <div class="hero-vid-wrap">
-            <video id="heroVid" autoplay muted loop playsinline preload="auto">
-                <source src="assets/videos/gemini_generated_video_22315e9e.mp4" type="video/mp4">
+            <video id="heroVidA" class="hero-vid active" autoplay muted playsinline preload="auto"
+               poster="assets/images/prabhu_deva_4.jpg">
+                <source src="assets/videos/pd_hero.mp4" type="video/mp4">
+            </video>
+            <video id="heroVidB" class="hero-vid" muted playsinline preload="auto">
+                <source src="assets/videos/wedding_hero.mp4" type="video/mp4">
             </video>
         </div>
         <!-- scrim is a direct child of hero, NOT inside vid-wrap, so it layers cleanly -->
         <div class="hero-scrim"></div>
+        <!-- Large logo watermark — behind text, very low opacity -->
+        <div class="hero-logo-mark" aria-hidden="true">
+            <img src="assets/images/sia_logo.png" alt="">
+        </div>
 
         <div class="hero-body">
-            <p class="hero-eyebrow">Premium Event Experiences</p>
+            <p class="hero-eyebrow">SIA Events LLC · Atlanta, Georgia</p>
             <h1 class="hero-title">
-                <span class="hl"><em>Every</em></span>
-                <span class="hl"><span>Moment</span></span>
-                <span class="hl"><em>Perfected.</em></span>
+                <span class="hl"><em>We Create.</em></span>
+                <span class="hl"><span>We Connect.</span></span>
+                <span class="hl"><em>We Celebrate.</em></span>
             </h1>
+            <p class="hero-sub">Experiences That Stay With You</p>
             <p class="hero-desc">
-                Weddings · Galas · Concerts · Private Celebrations
+                Weddings · Concerts · Corporate Events · Cultural Celebrations · Expos
             </p>
             <div class="hero-btns">
-                <a href="#contact" class="hbtn-primary">Start Planning</a>
-                <a href="#about" class="hbtn-ghost">Discover More</a>
+                <a href="#services" class="hbtn-primary">Explore Our Services</a>
+                <a href="#contact" class="hbtn-ghost">Let's Plan Your Event</a>
             </div>
         </div>
 
-        <div class="hero-scroll-cue">
-            <span>Scroll</span>
-            <div class="cue-bar"><div class="cue-fill"></div></div>
-        </div>
+
     </section>
 
-    <!-- ══ ABOUT — Image 1 (wedding reception) as BG ════════ -->
+    <!-- ══ ABOUT — New Year Event crowd as BG ════════ -->
     <section class="img-section" id="about"
-        style="--bg: url('assets/images/event.jpeg')">
+        style="--bg: url('assets/images/new_year_5.jpg')">
         <div class="img-section-bg"></div>
         <div class="img-section-overlay" style="--tint: rgba(10,8,30,0.72)"></div>
         <div class="img-section-content centered">
             <span class="eyebrow">Who We Are</span>
             <h2 class="section-h">
                 We Don't Just Plan Events.<br>
-                <em>We Create Memories.</em>
+                <em>We Create Experiences.</em>
             </h2>
             <p class="section-p max560">
-                SIA Events is a full-service luxury event company dedicated to
-                turning your vision into a breathtaking, once-in-a-lifetime experience.
-                From the first flower to the final encore — every detail is ours to perfect.
+                SIA Events LLC is a full-service event planning, management, production,
+                and experiential marketing company based in Atlanta, Georgia. We specialize
+                in conceptualizing, planning, and executing events that bring people together
+                — from intimate weddings to large-scale concerts, corporate gatherings, cultural
+                productions, bridal expos, and community festivals. We work closely with clients,
+                artists, vendors, sponsors, venues, and production teams to ensure every aspect
+                of an event comes together seamlessly.
             </p>
+            <div class="about-vm">
+                <div class="vm-block">
+                    <h4>Our Vision</h4>
+                    <p>To become a recognized and trusted event management and experiential marketing company known for creativity, professionalism, innovation, and exceptional execution.</p>
+                </div>
+                <div class="vm-block">
+                    <h4>Our Mission</h4>
+                    <p>To deliver exceptional event experiences through creative concepts, strategic planning, seamless coordination, and professional execution — creating memorable impressions that last.</p>
+                </div>
+            </div>
             <div class="stat-strip">
                 <div class="sstat">
                     <b class="count" data-to="500">0</b><sup>+</sup>
@@ -93,8 +118,8 @@
                 </div>
                 <div class="sstat-div"></div>
                 <div class="sstat">
-                    <b class="count" data-to="15">0</b><sup>+</sup>
-                    <span>Years</span>
+                    <b class="count" data-to="5">0</b><sup>+</sup>
+                    <span>Services</span>
                 </div>
                 <div class="sstat-div"></div>
                 <div class="sstat">
@@ -103,8 +128,7 @@
                 </div>
                 <div class="sstat-div"></div>
                 <div class="sstat">
-                    <b class="count" data-to="50">0</b><sup>+</sup>
-                    <span>Experts</span>
+                    <span class="stat-city">Atlanta,<br>Georgia</span>
                 </div>
             </div>
         </div>
@@ -119,7 +143,8 @@
                     Our<br><em>Services</em>
                 </h2>
                 <p class="section-p light max400">
-                    We orchestrate every detail so you can live every moment.
+                    From intimate celebrations to spectacular productions — we
+                    orchestrate every detail so you can live every moment.
                 </p>
                 <a href="#contact" class="outline-btn">Get a Quote</a>
             </div>
@@ -127,50 +152,145 @@
                 <div class="svc-row js-reveal">
                     <span class="svc-n">01</span>
                     <div class="svc-info">
-                        <h3>Wedding Planning</h3>
-                        <p>From intimate ceremonies to lavish receptions — your perfect day, designed flawlessly.</p>
+                        <h3>Weddings &amp; Social Celebrations</h3>
+                        <p>Full-service wedding planning, cultural ceremonies — Haldi, Mehendi, Sangeet — destination weddings, and milestone celebrations, personalised to your vision.</p>
                     </div>
                     <div class="svc-arrow">→</div>
                 </div>
                 <div class="svc-row js-reveal" data-delay="80">
                     <span class="svc-n">02</span>
                     <div class="svc-info">
-                        <h3>Corporate Galas &amp; Conferences</h3>
-                        <p>Polished, professional events that reflect your brand's prestige.</p>
+                        <h3>Concerts &amp; Live Entertainment</h3>
+                        <p>Artist coordination, stage and production management, ticketing, backstage hospitality, and audience experience for large-scale live productions.</p>
                     </div>
                     <div class="svc-arrow">→</div>
                 </div>
                 <div class="svc-row js-reveal" data-delay="160">
                     <span class="svc-n">03</span>
                     <div class="svc-info">
-                        <h3>Concerts &amp; Live Shows</h3>
-                        <p>End-to-end production — staging, lighting, crowd management, and beyond.</p>
+                        <h3>Corporate &amp; Community Events</h3>
+                        <p>Corporate gatherings, award ceremonies, fundraisers, nonprofit events, holiday parties, and community festivals — executed with professionalism.</p>
                     </div>
                     <div class="svc-arrow">→</div>
                 </div>
                 <div class="svc-row js-reveal" data-delay="240">
                     <span class="svc-n">04</span>
                     <div class="svc-info">
-                        <h3>Private Celebrations</h3>
-                        <p>Birthdays, anniversaries, baby showers — personalised to the finest detail.</p>
+                        <h3>Expos, Exhibitions &amp; Special Events</h3>
+                        <p>Bridal expos, trade shows, product launches, vendor exhibitions, and experiential installations that connect brands, exhibitors, and audiences.</p>
                     </div>
                     <div class="svc-arrow">→</div>
                 </div>
                 <div class="svc-row js-reveal" data-delay="320">
                     <span class="svc-n">05</span>
                     <div class="svc-info">
-                        <h3>Décor &amp; Floral Design</h3>
-                        <p>Visionary arrangements that transform any space into a work of art.</p>
+                        <h3>Event Marketing &amp; Promotions</h3>
+                        <p>Creative direction, digital campaigns, sponsorship development, brand activations, and community partnerships to amplify your event's reach and impact.</p>
                     </div>
                     <div class="svc-arrow">→</div>
                 </div>
-                <div class="svc-row js-reveal" data-delay="400">
-                    <span class="svc-n">06</span>
-                    <div class="svc-info">
-                        <h3>Destination Events</h3>
-                        <p>Exotic locations, seamless logistics, unforgettable celebrations worldwide.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ OUR APPROACH — 5 Stages ═════════════════════════ -->
+    <section class="approach-section" id="approach">
+        <div class="approach-wrap">
+            <div class="approach-header js-reveal">
+                <span class="eyebrow light">How We Work</span>
+                <h2 class="section-h light">Our <em>Approach</em></h2>
+                <p class="section-p light max560">
+                    Every event we produce follows a proven five-stage process — built to
+                    turn your vision into a flawless, unforgettable experience.
+                </p>
+            </div>
+            <div class="approach-steps">
+                <div class="step js-reveal">
+                    <div class="step-num">01</div>
+                    <div class="step-body">
+                        <h3>Discover</h3>
+                        <p>We understand your vision, objectives, audience, expectations, and budget.</p>
                     </div>
-                    <div class="svc-arrow">→</div>
+                </div>
+                <div class="step js-reveal" data-delay="80">
+                    <div class="step-num">02</div>
+                    <div class="step-body">
+                        <h3>Conceptualize</h3>
+                        <p>We develop creative concepts, themes, event experiences, and execution strategies.</p>
+                    </div>
+                </div>
+                <div class="step js-reveal" data-delay="160">
+                    <div class="step-num">03</div>
+                    <div class="step-body">
+                        <h3>Plan</h3>
+                        <p>We coordinate venues, vendors, artists, production, logistics, timelines, and resources.</p>
+                    </div>
+                </div>
+                <div class="step js-reveal" data-delay="240">
+                    <div class="step-num">04</div>
+                    <div class="step-body">
+                        <h3>Execute</h3>
+                        <p>We manage the event on-site, coordinate teams, and oversee every detail for smooth delivery.</p>
+                    </div>
+                </div>
+                <div class="step js-reveal" data-delay="320">
+                    <div class="step-num">05</div>
+                    <div class="step-body">
+                        <h3>Deliver</h3>
+                        <p>We ensure every event leaves a meaningful, lasting impression on every guest.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ WHY CHOOSE SIA EVENTS ════════════════════════════ -->
+    <section class="why-section">
+        <div class="why-wrap">
+            <div class="why-header js-reveal">
+                <span class="eyebrow light">Why Choose Us</span>
+                <h2 class="section-h light">Why <em>SIA Events?</em></h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card js-reveal">
+                    <div class="why-icon">✦</div>
+                    <h3>Creative Vision</h3>
+                    <p>Fresh ideas and personalized concepts for every occasion — no two events are alike.</p>
+                </div>
+                <div class="why-card js-reveal" data-delay="60">
+                    <div class="why-icon">✦</div>
+                    <h3>End-to-End Management</h3>
+                    <p>From the first concept to the final moment — we handle every detail of your event.</p>
+                </div>
+                <div class="why-card js-reveal" data-delay="120">
+                    <div class="why-icon">✦</div>
+                    <h3>Attention to Detail</h3>
+                    <p>We believe the smallest details make the biggest difference to your guests' experience.</p>
+                </div>
+                <div class="why-card js-reveal" data-delay="180">
+                    <div class="why-icon">✦</div>
+                    <h3>Professional Coordination</h3>
+                    <p>Managing multiple vendors, teams, and stakeholders with precision and clear communication.</p>
+                </div>
+                <div class="why-card js-reveal" data-delay="240">
+                    <div class="why-icon">✦</div>
+                    <h3>Cultural Understanding</h3>
+                    <p>Deep experience with diverse cultural celebrations, traditions, and entertainment styles.</p>
+                </div>
+                <div class="why-card js-reveal" data-delay="300">
+                    <div class="why-icon">✦</div>
+                    <h3>Strategic Thinking</h3>
+                    <p>Combining event creativity with marketing, audience engagement, and brand strategy.</p>
+                </div>
+                <div class="why-card js-reveal" data-delay="360">
+                    <div class="why-icon">✦</div>
+                    <h3>Client-Focused Approach</h3>
+                    <p>Every event is designed around your specific vision, needs, and objectives — not a template.</p>
+                </div>
+                <div class="why-card js-reveal" data-delay="420">
+                    <div class="why-icon">✦</div>
+                    <h3>Trusted Vendor Network</h3>
+                    <p>Years of relationships with Atlanta's best venues, caterers, performers, and production crews.</p>
                 </div>
             </div>
         </div>
@@ -180,8 +300,7 @@
     <section class="indian-section" id="indian-events">
         <div class="indian-vid-side">
             <video class="indian-vid" autoplay muted loop playsinline>
-                <source src="assets/videos/3636751-hd_1920_1080_30fps.mp4" type="video/mp4">
-                <source src="assets/videos/8994831-hd_1920_1080_25fps.mp4" type="video/mp4">
+                <source src="assets/videos/sia_new_year_2026.mp4" type="video/mp4">
             </video>
             <div class="indian-vid-glow"></div>
         </div>
@@ -191,15 +310,19 @@
                 A Riot of<br>Colour, Joy<br><em>&amp; Culture</em>
             </h2>
             <p class="section-p light">
-                From grand Baraat processions and glittering Sangeet nights to
-                sacred Mehendi ceremonies and lavish wedding feasts — SIA Events
-                brings the full magic of Indian celebrations to life with
-                authenticity, grandeur, and heart.
+                From New Year galas and community festivals to grand Sangeet nights,
+                sacred Mehendi ceremonies, and cultural productions — SIA Events brings
+                the full magic of Indian celebrations to life with authenticity, grandeur,
+                and heart. Based in Atlanta, serving communities across the region.
             </p>
             <ul class="indian-list">
                 <li>
                     <span class="il-dot"></span>
-                    Sangeet &amp; Mehendi Nights
+                    Sangeet, Mehendi &amp; Haldi Ceremonies
+                </li>
+                <li>
+                    <span class="il-dot"></span>
+                    New Year &amp; Community Galas
                 </li>
                 <li>
                     <span class="il-dot"></span>
@@ -207,20 +330,16 @@
                 </li>
                 <li>
                     <span class="il-dot"></span>
-                    Cultural Galas &amp; Festivals
-                </li>
-                <li>
-                    <span class="il-dot"></span>
-                    Diwali, Navratri &amp; Eid Celebrations
+                    Diwali, Navratri, Eid &amp; Cultural Festivals
                 </li>
             </ul>
             <a href="#contact" class="solid-btn">Plan an Indian Event</a>
         </div>
     </section>
 
-    <!-- ══ WEDDINGS — Image 2 (outdoor ceremony) as BG ══════ -->
+    <!-- ══ WEDDINGS — Real wedding photo as BG ══════ -->
     <section class="img-section" id="weddings"
-        style="--bg: url('assets/images/Gemini_Generated_Image_cw5w0vcw5w0vcw5w.jpeg')">
+        style="--bg: url('assets/images/wedding_4.jpg')">
         <div class="img-section-bg"></div>
         <div class="img-section-overlay" style="--tint: rgba(5,25,15,0.65)"></div>
         <div class="img-section-content left-align">
@@ -237,54 +356,186 @@
         </div>
     </section>
 
-    <!-- ══ CONCERTS — Image 3 (concert) as BG ═══════════════ -->
+    <!-- ══ WEDDING PORTFOLIO — Dual-row scrolling strip ════════ -->
+    <section class="wedding-portfolio">
+        <div class="wp-header js-reveal">
+            <span class="eyebrow light">Wedding Portfolio</span>
+            <h2 class="section-h light">Love Stories We've <em>Crafted</em></h2>
+            <p class="section-p light max560">
+                Every wedding is a one-of-a-kind story. Here's a glimpse at the
+                moments SIA Events has had the honour of perfecting.
+            </p>
+        </div>
+        <!-- Row 1 — scrolls left -->
+        <div class="wp-track-wrap">
+            <div class="wp-track wp-left">
+                <figure class="wp-frame"><img src="assets/images/wedding_1.jpg"  alt="Wedding 1"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_2.jpg"  alt="Wedding 2"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_3.jpg"  alt="Wedding 3"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_4.jpg"  alt="Wedding 4"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_5.jpg"  alt="Wedding 5"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_6.jpg"  alt="Wedding 6"></figure>
+                <!-- duplicate for seamless loop -->
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_1.jpg"  alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_2.jpg"  alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_3.jpg"  alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_4.jpg"  alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_5.jpg"  alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_6.jpg"  alt=""></figure>
+            </div>
+        </div>
+        <!-- Row 2 — scrolls right -->
+        <div class="wp-track-wrap">
+            <div class="wp-track wp-right">
+                <figure class="wp-frame"><img src="assets/images/wedding_7.jpg"  alt="Wedding 7"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_8.jpg"  alt="Wedding 8"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_9.jpg"  alt="Wedding 9"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_10.jpg" alt="Wedding 10"></figure>
+                <figure class="wp-frame"><img src="assets/images/wedding_11.jpg" alt="Wedding 11"></figure>
+                <!-- duplicate for seamless loop -->
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_7.jpg"  alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_8.jpg"  alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_9.jpg"  alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_10.jpg" alt=""></figure>
+                <figure class="wp-frame" aria-hidden="true"><img src="assets/images/wedding_11.jpg" alt=""></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ CONCERTS — Prabhu Deva Atlanta as BG ═══════════════ -->
     <section class="img-section" id="concerts"
-        style="--bg: url('assets/images/Gemini_Generated_Image_uw4vhuw4vhuw4vhu.jpeg')">
+        style="--bg: url('assets/images/prabhu_deva_3.jpg')">
         <div class="img-section-bg"></div>
-        <div class="img-section-overlay" style="--tint: rgba(20,5,40,0.70)"></div>
+        <div class="img-section-overlay" style="--tint: rgba(10,5,30,0.68)"></div>
         <div class="img-section-content right-align">
-            <span class="eyebrow">Live Events</span>
+            <span class="eyebrow">Live Concerts &amp; Shows</span>
             <h2 class="section-h huge">
                 Energy That<br><em>Moves Thousands</em>
             </h2>
             <p class="section-p max480">
-                From intimate acoustic sets to massive music festivals — we handle every
-                aspect of live production so you can focus on the performance.
-                Lights, sound, crowd, stage. We've got it all.
+                From the iconic <strong style="color:var(--gold-lt);">Prabhu Deva Live in Atlanta</strong>
+                to sell-out cultural galas and community festivals — SIA Events handles
+                every aspect of live production: artist coordination, staging, lighting,
+                sound, ticketing, and crowd experience. We've done it all.
             </p>
             <a href="#contact" class="solid-btn">Book a Show</a>
+        </div>
+    </section>
+
+    <!-- ══ PRABHU DEVA LIVE IN ATLANTA ══════════════════════ -->
+    <section class="pd-feature" id="pd-atlanta">
+        <div class="pd-feature-inner">
+            <div class="pd-feature-header js-reveal">
+                <span class="eyebrow light">Featured Production · 2025</span>
+                <h2 class="section-h light">Prabhu Deva <em>Live in Atlanta</em></h2>
+                <p class="section-p light max560">
+                    Bollywood's most iconic performer — one electrifying night.
+                    SIA Events managed the full production: staging, lighting, sound,
+                    crowd flow, and every detail in between.
+                </p>
+                <a href="#contact" class="outline-btn">Work With Us</a>
+            </div>
+        </div>
+        <div class="pd-track-wrap">
+            <div class="pd-track">
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_1.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">On Stage</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_2.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">The Performance</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_3.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">Crowd Energy</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_4.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">Live in Atlanta</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_5.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">The Finale</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_6.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">The Dance</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_8.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">Stage Moments</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_9.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">Icon</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_10.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">The Legend</div>
+                </figure>
+                <figure class="pd-frame">
+                    <img src="assets/images/prabhu_deva_11.jpg" alt="Prabhu Deva Live Atlanta">
+                    <div class="pd-label">Grand Finale</div>
+                </figure>
+                <!-- duplicate set for seamless loop -->
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_1.jpg" alt=""><div class="pd-label">On Stage</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_2.jpg" alt=""><div class="pd-label">The Performance</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_3.jpg" alt=""><div class="pd-label">Crowd Energy</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_4.jpg" alt=""><div class="pd-label">Live in Atlanta</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_5.jpg" alt=""><div class="pd-label">The Finale</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_6.jpg" alt=""><div class="pd-label">The Dance</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_8.jpg" alt=""><div class="pd-label">Stage Moments</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_9.jpg" alt=""><div class="pd-label">Icon</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_10.jpg" alt=""><div class="pd-label">The Legend</div></figure>
+                <figure class="pd-frame" aria-hidden="true"><img src="assets/images/prabhu_deva_11.jpg" alt=""><div class="pd-label">Grand Finale</div></figure>
+            </div>
         </div>
     </section>
 
     <!-- ══ GALLERY ══════════════════════════════════════════ -->
     <section class="gallery-section" id="gallery">
         <div class="gallery-head js-reveal">
-            <span class="eyebrow light">Portfolio</span>
-            <h2 class="section-h light">Moments We've <em>Captured</em></h2>
+            <span class="eyebrow light">Featured · Prabhu Deva Live in Atlanta 2025</span>
+            <h2 class="section-h light">Moments We've <em>Made Unforgettable</em></h2>
         </div>
         <div class="gallery-grid">
+            <!-- tall left: PD solo in white suit — most iconic stage shot -->
             <div class="g-item g-tall js-reveal">
-                <div class="g-bg" style="background-image:url('assets/images/event.jpeg')"></div>
-                <div class="g-cap">Wedding Reception</div>
+                <div class="g-bg" style="background-image:url('assets/images/prabhu_deva_4.jpg'); background-position:center 38%;"></div>
+                <div class="g-cap">Prabhu Deva · Live in Atlanta</div>
             </div>
-            <div class="g-item js-reveal" data-delay="100">
-                <div class="g-bg" style="background-image:url('assets/images/Gemini_Generated_Image_cw5w0vcw5w0vcw5w.jpeg')"></div>
-                <div class="g-cap">Garden Ceremony</div>
+            <!-- top-right: PD dancing with crew — high energy -->
+            <div class="g-item js-reveal" data-delay="80">
+                <div class="g-bg" style="background-image:url('assets/images/prabhu_deva_5.jpg'); background-position:center 28%;"></div>
+                <div class="g-cap">Prabhu Deva · On Stage</div>
             </div>
+            <!-- mid-right: wedding elegance -->
+            <div class="g-item js-reveal" data-delay="160">
+                <div class="g-bg" style="background-image:url('assets/images/wedding_4.jpg'); background-position:center 40%;"></div>
+                <div class="g-cap">Wedding Celebration</div>
+            </div>
+            <!-- row 2 left: cultural dancers in sarees — beautiful lighting -->
+            <div class="g-item js-reveal" data-delay="120">
+                <div class="g-bg" style="background-image:url('assets/images/prabhu_deva_1.jpg'); background-position:center 42%;"></div>
+                <div class="g-cap">Cultural Performance · Atlanta 2025</div>
+            </div>
+            <!-- row 2 right: new year crowd energy -->
             <div class="g-item js-reveal" data-delay="200">
-                <div class="g-bg" style="background-image:url('assets/images/Gemini_Generated_Image_uw4vhuw4vhuw4vhu.jpeg')"></div>
-                <div class="g-cap">Live Concert</div>
+                <div class="g-bg" style="background-image:url('assets/images/new_year_1.jpg'); background-position:center 18%;"></div>
+                <div class="g-cap">New Year Gala 2026</div>
             </div>
-            <div class="g-item g-wide js-reveal" data-delay="150">
-                <div class="g-bg" style="background-image:url('assets/images/Gemini_Generated_Image_cw5w0vcw5w0vcw5w.jpeg'); background-position:top;"></div>
-                <div class="g-cap">Floral Arch Design</div>
+            <!-- full-width: vibrant circular-lights stage — most striking full-bleed shot -->
+            <div class="g-item g-full js-reveal" data-delay="100">
+                <div class="g-bg" style="background-image:url('assets/images/prabhu_deva_3.jpg'); background-position:center 55%;"></div>
+                <div class="g-cap">Prabhu Deva Live in Atlanta · Full Production</div>
             </div>
         </div>
     </section>
 
-    <!-- ══ TESTIMONIALS — Image 1 as parallax bg ════════════ -->
+    <!-- ══ TESTIMONIALS — New Year event as parallax bg ════════════ -->
     <section class="img-section testi-section"
-        style="--bg: url('assets/images/event.jpeg')">
+        style="--bg: url('assets/images/new_year_2.jpg')">
         <div class="img-section-bg"></div>
         <div class="img-section-overlay" style="--tint: rgba(5,5,20,0.82)"></div>
         <div class="img-section-content centered">
@@ -353,6 +604,21 @@
                     Share your idea with us — big or small, intimate or grand.
                     We'll make it unforgettable.
                 </p>
+                <div class="c-contact-details">
+                    <div class="c-detail">
+                        <span class="c-detail-label">Phone</span>
+                        <a href="tel:+14702534080">470-253-4080</a> &nbsp;/&nbsp;
+                        <a href="tel:+14045131474">404-513-1474</a>
+                    </div>
+                    <div class="c-detail">
+                        <span class="c-detail-label">Email</span>
+                        <a href="mailto:mysiaevents@gmail.com">mysiaevents@gmail.com</a>
+                    </div>
+                    <div class="c-detail">
+                        <span class="c-detail-label">Location</span>
+                        <span>Atlanta, Georgia, USA</span>
+                    </div>
+                </div>
                 <div class="c-socials">
                     <a href="https://www.facebook.com/mysiaevents/" target="_blank">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -378,11 +644,16 @@
                         <div class="f-field">
                             <select name="type">
                                 <option value="" disabled selected>Event Type</option>
-                                <option>Wedding</option>
+                                <option>Wedding — Full Service</option>
+                                <option>Wedding — Day Coordination</option>
+                                <option>Indian / Cultural Wedding</option>
+                                <option>Destination Wedding</option>
+                                <option>Concert / Live Entertainment</option>
                                 <option>Corporate Event</option>
-                                <option>Concert / Show</option>
+                                <option>Community / Cultural Festival</option>
+                                <option>Bridal Expo / Exhibition</option>
                                 <option>Private Celebration</option>
-                                <option>Destination Event</option>
+                                <option>Event Marketing / Promotions</option>
                                 <option>Other</option>
                             </select>
                         </div>
@@ -404,15 +675,18 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">
-                <span class="brand-sia">SIA</span>
-                <span class="brand-dot"></span>
-                <span class="brand-events">EVENTS</span>
+                <img src="assets/images/sia_logo.png" alt="SIA Events" class="footer-logo" loading="lazy">
+                <div class="footer-brand-text">
+                    <span class="fb-tagline">Effortless Elegance, Exquisitely Planned</span>
+                    <span class="fb-location">Atlanta, Georgia, USA</span>
+                </div>
             </div>
             <nav class="footer-links">
                 <a href="#about">About</a>
                 <a href="#services">Services</a>
                 <a href="#weddings">Weddings</a>
                 <a href="#gallery">Gallery</a>
+                <a href="blog.html">Blog</a>
                 <a href="#contact">Contact</a>
             </nav>
             <div class="footer-social">
@@ -421,9 +695,13 @@
             </div>
         </div>
         <div class="footer-base">
-            <p>© 2024 SIA Events — Crafting Unforgettable Moments</p>
+            <p class="footer-brand-msg">Creating Experiences. Celebrating Moments. Bringing Visions to Life.</p>
+            <p>© 2026 SIA Events LLC · Atlanta, Georgia · <a href="mailto:mysiaevents@gmail.com">mysiaevents@gmail.com</a> · <a href="tel:+14045131474">404-513-1474</a></p>
         </div>
     </footer>
+
+    <!-- Back to top -->
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 
     <script src="script.js"></script>
 </body>
