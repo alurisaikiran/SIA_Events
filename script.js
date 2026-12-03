@@ -366,3 +366,81 @@
     row.addEventListener('mouseleave', () => row.classList.remove('hovered'));
   });
 })();
+
+
+/* ════════════════════════════════════════════════════════════
+   PHOTO GALLERY — filter + lightbox
+════════════════════════════════════════════════════════════ */
+(function () {
+  const btns    = document.querySelectorAll('.pg-btn');
+  const items   = document.querySelectorAll('.pg-item');
+  const lb      = document.getElementById('pgLightbox');
+  const lbImg   = document.getElementById('pgLbImg');
+  const lbCap   = document.getElementById('pgLbCap');
+  const lbClose = document.getElementById('pgLbClose');
+  const lbPrev  = document.getElementById('pgLbPrev');
+  const lbNext  = document.getElementById('pgLbNext');
+
+  if (!lb) return;
+
+  let visible = [];
+  let current = 0;
+
+  /* ── FILTER ─────────────────────────────────────── */
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      items.forEach(item => {
+        const show = cat === 'all' || item.dataset.cat === cat;
+        item.style.display = show ? '' : 'none';
+      });
+      rebuildVisible();
+    });
+  });
+
+  function rebuildVisible() {
+    visible = Array.from(items).filter(el => el.style.display !== 'none');
+  }
+  rebuildVisible();
+
+  /* ── OPEN LIGHTBOX ──────────────────────────────── */
+  items.forEach((item, idx) => {
+    item.addEventListener('click', () => {
+      rebuildVisible();
+      current = visible.indexOf(item);
+      showLb(current);
+    });
+  });
+
+  function showLb(idx) {
+    if (!visible.length) return;
+    current = (idx + visible.length) % visible.length;
+    const item = visible[current];
+    const img  = item.querySelector('img');
+    const cap  = item.querySelector('.pg-cap');
+    lbImg.src     = img.src;
+    lbImg.alt     = img.alt;
+    lbCap.textContent = cap ? cap.textContent.trim() : '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  lbPrev.addEventListener('click', e => { e.stopPropagation(); showLb(current - 1); });
+  lbNext.addEventListener('click', e => { e.stopPropagation(); showLb(current + 1); });
+
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape')      closeLb();
+    if (e.key === 'ArrowLeft')   showLb(current - 1);
+    if (e.key === 'ArrowRight')  showLb(current + 1);
+  });
+})();
