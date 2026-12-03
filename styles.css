@@ -416,7 +416,7 @@ a   { text-decoration: none; color: inherit; }
 ════════════════════════════════════════════════════════════ */
 .img-section {
   position: relative;
-  min-height: 100vh;
+  min-height: 65vh;
   display: flex;
   align-items: center;
   /* NO isolation:isolate — it breaks background-attachment:fixed in Chrome
@@ -448,7 +448,7 @@ a   { text-decoration: none; color: inherit; }
 .img-section-content {
   position: relative;
   z-index: 2;
-  padding: clamp(80px,10vw,140px) var(--pad);
+  padding: clamp(50px,6vw,90px) var(--pad);
   width: 100%;
 }
 .img-section-content.centered {
@@ -515,7 +515,7 @@ a   { text-decoration: none; color: inherit; }
 ════════════════════════════════════════════════════════════ */
 .services-section {
   background: #08080E;
-  padding: clamp(70px, 10vw, 130px) var(--pad);
+  padding: clamp(50px, 7vw, 90px) var(--pad);
 }
 .services-wrap {
   max-width: 1280px;
@@ -581,7 +581,7 @@ a   { text-decoration: none; color: inherit; }
 ════════════════════════════════════════════════════════════ */
 .approach-section {
   background: #06060D;
-  padding: clamp(70px, 10vw, 130px) var(--pad);
+  padding: clamp(50px, 7vw, 90px) var(--pad);
   position: relative;
 }
 .approach-section::before {
@@ -688,7 +688,7 @@ a   { text-decoration: none; color: inherit; }
   .approach-steps { grid-template-columns: 1fr 1fr; gap: 36px 0; }
 }
 @media (max-width: 420px) {
-  .approach-steps { grid-template-columns: 1fr; }
+  .approach-steps { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -731,7 +731,7 @@ a   { text-decoration: none; color: inherit; }
 
 /* Right: text side */
 .indian-text-side {
-  padding: clamp(60px, 8vw, 110px) clamp(32px, 5vw, 80px);
+  padding: clamp(40px, 6vw, 70px) clamp(24px, 4vw, 60px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -765,10 +765,10 @@ a   { text-decoration: none; color: inherit; }
 @media (max-width: 860px) {
   .indian-section {
     grid-template-columns: 1fr;
-    grid-template-rows: 50vh auto;
+    grid-template-rows: 280px auto;
   }
   .indian-vid-side {
-    min-height: 50vh;
+    min-height: 280px;
   }
   .indian-vid {
     position: absolute;
@@ -783,7 +783,7 @@ a   { text-decoration: none; color: inherit; }
 ════════════════════════════════════════════════════════════ */
 .gallery-section {
   background: #08080E;
-  padding: clamp(70px,10vw,130px) var(--pad);
+  padding: clamp(50px,7vw,90px) var(--pad);
 }
 .gallery-head {
   max-width: 1280px;
@@ -915,7 +915,7 @@ a   { text-decoration: none; color: inherit; }
 ════════════════════════════════════════════════════════════ */
 .contact-section {
   background: #06060D;
-  padding: clamp(70px,10vw,140px) var(--pad);
+  padding: clamp(50px,7vw,90px) var(--pad);
   position: relative;
 }
 .contact-section::before {
@@ -1179,7 +1179,7 @@ a   { text-decoration: none; color: inherit; }
 ════════════════════════════════════════════════════════════ */
 .wedding-portfolio {
   background: #080608;
-  padding: clamp(70px,10vw,120px) 0;
+  padding: clamp(45px,6vw,80px) 0;
   overflow: hidden;
 }
 .wp-header {
@@ -1242,7 +1242,7 @@ a   { text-decoration: none; color: inherit; }
 ════════════════════════════════════════════════════════════ */
 .pd-feature {
   background: #06060D;
-  padding: clamp(70px,10vw,120px) 0;
+  padding: clamp(45px,6vw,80px) 0;
   overflow: hidden;
   position: relative;
 }
@@ -1257,7 +1257,7 @@ a   { text-decoration: none; color: inherit; }
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 var(--pad);
-  margin-bottom: 56px;
+  margin-bottom: clamp(28px, 4vw, 56px);
 }
 .pd-feature-header { max-width: 640px; }
 
@@ -1370,7 +1370,7 @@ a   { text-decoration: none; color: inherit; }
 ════════════════════════════════════════════════════════════ */
 .why-section {
   background: #07070F;
-  padding: clamp(70px, 10vw, 130px) var(--pad);
+  padding: clamp(50px, 7vw, 90px) var(--pad);
   position: relative;
 }
 .why-section::before {
@@ -1833,12 +1833,18 @@ a   { text-decoration: none; color: inherit; }
   .hbtn-primary, .hbtn-ghost { text-align: center; }
   .hero-logo-mark { display: none; }
 
+  /* remove forced full-height on img-sections — let content drive height */
+  .img-section { min-height: 0; }
+
   /* centered sections (About, Testimonials): left-align on mobile */
   .img-section-content.centered {
     text-align: left;
     align-items: flex-start;
   }
-  .img-section-content.centered .about-vm { flex-direction: column; }
+
+  /* vision/mission blocks: smaller padding, reduce stat-strip top margin */
+  .vm-block   { padding: 16px 14px; }
+  .stat-strip { margin-top: 24px; }
 
   /* concerts / right-align section: reset to left on mobile */
   .img-section-content.right-align {
@@ -1852,18 +1858,43 @@ a   { text-decoration: none; color: inherit; }
   .section-h.huge { font-size: clamp(36px, 9vw, 64px); }
 
   /* stat strip: tighter padding so 2-per-row fits at ~390px */
-  .sstat { padding: 18px 24px; }
+  .sstat { padding: 16px 20px; }
+
+  /* service rows: less vertical padding on mobile */
+  .svc-row { padding: 16px 0; }
+
+  /* services-left: hide description + button, show heading only as label */
+  .services-left .section-p,
+  .services-left .outline-btn { display: none; }
+  .services-left .section-h  { font-size: clamp(28px,7vw,42px); margin-bottom: 0; }
+  .services-wrap { gap: 24px; }
+
+  /* approach: 2-col grid + tighter gaps */
+  .approach-header { margin-bottom: 32px; }
+  .approach-steps  { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .approach-steps::before { display: none; }
+  .step-num { width: 50px; height: 50px; font-size: 15px; }
+
+  /* why section header */
+  .why-header { margin-bottom: 28px; }
+
+  /* gallery + portfolio headers */
+  .gallery-head { margin-bottom: 24px; }
+  .wp-header    { margin-bottom: 24px; }
+
+  /* section-p bottom margin on mobile */
+  .section-p { margin-bottom: 20px; }
 
   /* gallery captions: always visible on touch (no hover support) */
   .g-cap { opacity: 1; }
 
   .gallery-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
   }
-  .g-item.g-wide,
-  .g-item.g-full { grid-column: span 1; }
-  .g-item, .g-item.g-tall { height: 260px; }
+  .g-item.g-wide  { grid-column: span 1; }
+  .g-item.g-full  { grid-column: span 2; height: 220px; }
+  .g-item, .g-item.g-tall { height: 200px; }
 
   .f-row { grid-template-columns: 1fr; }
 
@@ -1878,16 +1909,29 @@ a   { text-decoration: none; color: inherit; }
 }
 
 @media (max-width: 480px) {
-  /* 2×2 stat grid instead of column stack */
-  .stat-strip { flex-direction: row; flex-wrap: wrap; justify-content: center; width: auto; }
+  /* 2×2 stat grid */
+  .stat-strip { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; border: none; background: none; }
   .sstat-div  { display: none; }
-  .sstat      { width: 50%; padding: 20px 12px; }
+  .sstat      { width: 50%; padding: 16px 10px; border: 1px solid rgba(201,168,76,0.18); }
+
+  /* why cards: 2 columns on mobile instead of 1 */
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .why-header { margin-bottom: 36px; }
+
+  /* approach steps */
+  .approach-header { margin-bottom: 24px; }
+  .approach-steps { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .step-num { width: 46px; height: 46px; font-size: 14px; }
+  .section-p { margin-bottom: 18px; }
 
   .hero-title  { font-size: clamp(28px, 7.5vw, 38px); }
   .hero-body   { padding-top: 56px; }
   .hero-btns   { max-width: 100%; }
   .hbtn-primary, .hbtn-ghost { display: block; width: 100%; }
 
-  .img-section-content { padding: clamp(50px,8vw,80px) var(--pad); }
-  .why-card { padding: 24px 20px; }
+  .img-section-content { padding: clamp(36px,6vw,60px) var(--pad); }
+  .why-card  { padding: 18px 14px; }
+  .why-icon  { width: 34px; height: 34px; font-size: 12px; margin-bottom: 12px; }
+  .why-card h3 { font-size: 11px; margin-bottom: 6px; }
+  .why-card p  { font-size: 11px; line-height: 1.6; }
 }
