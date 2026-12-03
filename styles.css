@@ -1873,10 +1873,14 @@ a   { text-decoration: none; color: inherit; }
   .approach-header { margin-bottom: 32px; }
   .approach-steps  { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
   .approach-steps::before { display: none; }
-  .step-num { width: 50px; height: 50px; font-size: 15px; }
+  .step-num { width: 50px; height: 50px; font-size: 15px; margin-bottom: 14px; }
+  .step { padding: 0 8px; }
 
   /* why section header */
-  .why-header { margin-bottom: 28px; }
+  .why-header { margin-bottom: 24px; }
+
+  /* photo gallery: tighter section padding on mobile */
+  .photo-gallery { padding: clamp(36px,6vw,60px) var(--pad); }
 
   /* gallery + portfolio headers */
   .gallery-head { margin-bottom: 24px; }
@@ -1916,12 +1920,12 @@ a   { text-decoration: none; color: inherit; }
 
   /* why cards: 2 columns on mobile instead of 1 */
   .why-grid { grid-template-columns: 1fr 1fr; }
-  .why-header { margin-bottom: 36px; }
+  .why-header { margin-bottom: 24px; }
 
   /* approach steps */
-  .approach-header { margin-bottom: 24px; }
+  .approach-header { margin-bottom: 20px; }
   .approach-steps { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
-  .step-num { width: 46px; height: 46px; font-size: 14px; }
+  .step-num { width: 46px; height: 46px; font-size: 14px; margin-bottom: 12px; }
   .section-p { margin-bottom: 18px; }
 
   .hero-title  { font-size: clamp(28px, 7.5vw, 38px); }
@@ -2119,6 +2123,15 @@ a   { text-decoration: none; color: inherit; }
   .pg-cap  { opacity: 1; }
   .pg-lb-prev { left: 8px; }
   .pg-lb-next { right: 8px; }
+  /* horizontal-scroll filter row — prevents 2-row wrapping */
+  .pg-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    gap: 8px;
+  }
+  .pg-btn { flex-shrink: 0; padding: 7px 14px; font-size: 10px; }
 }
 
 @media (max-width: 420px) {
