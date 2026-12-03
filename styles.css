@@ -1833,6 +1833,13 @@ a   { text-decoration: none; color: inherit; }
   .hbtn-primary, .hbtn-ghost { text-align: center; }
   .hero-logo-mark { display: none; }
 
+  /* centered sections (About, Testimonials): left-align on mobile */
+  .img-section-content.centered {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .img-section-content.centered .about-vm { flex-direction: column; }
+
   /* concerts / right-align section: reset to left on mobile */
   .img-section-content.right-align {
     text-align: left;
@@ -1871,14 +1878,16 @@ a   { text-decoration: none; color: inherit; }
 }
 
 @media (max-width: 480px) {
-  .stat-strip { flex-direction: column; }
-  .sstat-div  { width: 60px; height: 1px; }
-  .sstat      { padding: 16px 20px; }
+  /* 2×2 stat grid instead of column stack */
+  .stat-strip { flex-direction: row; flex-wrap: wrap; justify-content: center; width: auto; }
+  .sstat-div  { display: none; }
+  .sstat      { width: 50%; padding: 20px 12px; }
 
   .hero-title  { font-size: clamp(28px, 7.5vw, 38px); }
   .hero-body   { padding-top: 56px; }
   .hero-btns   { max-width: 100%; }
   .hbtn-primary, .hbtn-ghost { display: block; width: 100%; }
 
-  .img-section-content { padding: clamp(60px,8vw,100px) var(--pad); }
+  .img-section-content { padding: clamp(50px,8vw,80px) var(--pad); }
+  .why-card { padding: 24px 20px; }
 }
